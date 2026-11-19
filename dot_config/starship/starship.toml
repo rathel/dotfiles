@@ -1,6 +1,6 @@
 # Opinionated, subtle defaults. Safe to keep or delete if you just want the palette.
 add_newline = true
-palette = "catppuccin_mocha"
+palette = "everforest_light"
 
 format = """
 [](fg:dim_bg)$username$directory$git_branch$git_status$cmd_duration$nodejs$rust$python$time[](fg:dim_bg)
@@ -60,11 +60,11 @@ disabled = false
 threshold = 30
 style = 'bold err'
 
-[palettes.catppuccin_mocha]
-fg = "#cdd6f4"
-dim_fg = "#6c7086"
-dim_bg = "#181825"
-accent = "#89b4fa"
-err = "#f38ba8"
-warn = "#f9e2af"
-good = "#a6e3a1"
+[palettes.everforest_light]
+fg = "#5c6a72"
+dim_fg = "#829181"
+dim_bg = "#e0e5c9"
+accent = "#3a94c5"
+err = "#f85552"
+warn = "#dfa000"
+good = "#8da101"

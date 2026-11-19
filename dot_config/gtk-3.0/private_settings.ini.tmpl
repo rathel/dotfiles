@@ -1,18 +1,24 @@
 [Settings]
-gtk-application-prefer-dark-theme=true
+{{ if has .chezmoi.hostname .everforestHosts -}}
+gtk-application-prefer-dark-theme=false
+gtk-theme-name=Everforest-Light
+{{ end -}}
 gtk-button-images=true
 gtk-cursor-blink=true
 gtk-cursor-blink-time=1000
-gtk-cursor-theme-name=catppuccin-mocha-mauve-cursors
+{{ if has .chezmoi.hostname .everforestHosts -}}
+gtk-cursor-theme-name=Nordic-cursors
+{{ end -}}
 gtk-cursor-theme-size=24
 gtk-decoration-layout=icon:minimize,maximize,close
 gtk-enable-animations=true
 gtk-font-name=Monaspace Neon NF,  10
-gtk-icon-theme-name=Papirus-Dark
+{{ if has .chezmoi.hostname .everforestHosts -}}
+gtk-icon-theme-name=Nordic-green
+{{ end -}}
 gtk-menu-images=true
 gtk-modules=colorreload-gtk-module
 gtk-primary-button-warps-slider=true
 gtk-sound-theme-name=ocean
-gtk-theme-name=Catppuccin-Mocha
 gtk-toolbar-style=3
 gtk-xft-dpi=98304

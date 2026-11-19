@@ -32,9 +32,10 @@ if ! selected_label=$(
     fuzzel \
       --dmenu \
       --only-match \
+      --anchor=center \
       --prompt='Switch window: ' \
       --lines=15 \
-      --match-mode=fuzzy
+      --match-mode=fzf
 ); then
   exit 0
 fi

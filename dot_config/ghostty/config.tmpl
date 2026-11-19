@@ -38,5 +38,7 @@ keybind = ctrl+shift+bracket_left=previous_tab
 # Keep the window title blank.
 title = " "
 
-# Catppuccin Mocha
-theme = catppuccin-mocha.conf
+{{ if has .chezmoi.hostname .everforestHosts -}}
+# Everforest Light
+theme = everforest-light.conf
+{{ end -}}

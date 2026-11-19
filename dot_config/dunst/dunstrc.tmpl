@@ -28,28 +28,36 @@ progress_bar_frame_width = 1
 separator_height = 2
 ignore_dbusclose = false
 force_xwayland = false
-# Catppuccin Mocha
-frame_color = "#89B4FA"
-highlight = "#89B4FA"
-separator_color = "#45475A"
+{{ if has .chezmoi.hostname .everforestHosts -}}
+# Everforest Light
+frame_color = "#8da101"
+highlight = "#8da101"
+separator_color = "#a6b0a0"
+{{ end -}}
 
 [experimental]
 per_monitor_dpi = false
 
 [urgency_low]
 timeout = 2
-background = "#1E1E2EEE"
-foreground = "#CDD6F4"
-frame_color = "#585b70"
+{{ if has .chezmoi.hostname .everforestHosts -}}
+background = "#fdf6e3"
+foreground = "#5c6a72"
+frame_color = "#a6b0a0"
+{{ end -}}
 
 [urgency_normal]
 timeout = 3
-background = "#1E1E2E80"
-foreground = "#CDD6F4"
-frame_color = "#89B4FA"
+{{ if has .chezmoi.hostname .everforestHosts -}}
+background = "#fdf6e3"
+foreground = "#5c6a72"
+frame_color = "#8da101"
+{{ end -}}
 
 [urgency_critical]
 timeout = 4
-background = "#1E1E2EEE"
-foreground = "#BAC2DE"
-frame_color = "#F38BA8"
+{{ if has .chezmoi.hostname .everforestHosts -}}
+background = "#fdf6e3"
+foreground = "#5c6a72"
+frame_color = "#f85552"
+{{ end -}}

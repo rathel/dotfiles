@@ -522,6 +522,8 @@ def choose_with_menu(browsers: list[Browser]) -> Browser | None:
             fuzzel,
             "--dmenu",
             "--index",
+            "--match-mode=fzf",
+            "--anchor=center",
             "--no-sort",
             "--only-match",
             "--prompt=Browser: ",
@@ -588,7 +590,6 @@ def pick_browser(browsers: list[Browser]) -> Browser | None:
     if browser is None:
         return None
     write_selected_key(browser.key)
-    notify("Browser selected", browser.name + (" [Flatpak]" if browser.is_flatpak else ""))
     return browser
 
 
@@ -654,6 +655,123 @@ def clear_selection() -> int:
 
 
 
+def make_user_desktop_entry_xdg_compatible(entry: DesktopEntry) -> None:
+    """Fix common desktop-entry issues that make xdg-mime ignore a user app."""
+    data_home = Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local/share"))
+    applications = (data_home / "applications").resolve()
+    path = entry.path.resolve()
+    if not path.is_relative_to(applications) or not os.access(path, os.W_OK):
+        return
+
+    try:
+        lines = path.read_text(encoding="utf-8", errors="replace").splitlines(keepends=True)
+    except OSError:
+        return
+
+    in_entry = False
+    mime_line = None
+    entry_end = len(lines)
+    changed = False
+    for index, line in enumerate(lines):
+        stripped = line.strip()
+        if stripped.startswith("[") and stripped.endswith("]"):
+            if in_entry:
+                entry_end = index
+                break
+            in_entry = stripped == "[Desktop Entry]"
+            continue
+        if not in_entry:
+            continue
+        if stripped.startswith("Exec="):
+            # xdg-mime's desktop-file lookup does not handle a quoted first
+            # executable token. Unquote simple paths that contain no spaces.
+            match = re.match(r'^(\s*Exec=)"(/[^"\s]+)"(?=\s|$)', line)
+            if match:
+                lines[index] = match.group(1) + match.group(2) + line[match.end():]
+                changed = True
+        elif stripped.startswith("MimeType="):
+            mime_line = index
+
+    required = ("text/html", "application/xhtml+xml", "x-scheme-handler/http", "x-scheme-handler/https")
+    if mime_line is not None:
+        prefix, value = lines[mime_line].split("=", 1)
+        present = {item for item in value.strip().split(";") if item}
+        missing = [item for item in required if item not in present]
+        if missing:
+            ending = "\n" if lines[mime_line].endswith("\n") else ""
+            lines[mime_line] = f"{prefix}={value.rstrip().rstrip(';')};{';'.join(missing)};{ending}"
+            changed = True
+    else:
+        newline = "\n" if lines and lines[0].endswith("\n") else ""
+        lines.insert(entry_end, f"MimeType={';'.join(required)};{newline}")
+        changed = True
+
+    if changed:
+        try:
+            path.write_text("".join(lines), encoding="utf-8")
+        except OSError:
+            pass
+
+
+def set_system_default(browser: Browser) -> int:
+    """Set the browser as the desktop's default HTTP/HTTPS and HTML handler."""
+    xdg_mime = find_program("xdg-mime")
+    if not xdg_mime:
+        notify("Browser picker", "xdg-mime is required to set the system default browser.")
+        return 1
+
+    # Flatpak fallback entries have no desktop file ID that the desktop can launch.
+    desktop_id = browser.desktop_id
+    registered_entry = next(
+        (
+            entry
+            for entry in desktop_entries()
+            if entry.desktop_id == desktop_id and entry.flatpak_id == browser.flatpak_id
+        ),
+        None,
+    )
+    if not desktop_id.endswith(".desktop") or registered_entry is None:
+        notify("Browser picker", f"{browser.name} has no desktop entry to register as the system default.")
+        return 1
+
+    make_user_desktop_entry_xdg_compatible(registered_entry)
+
+    handlers = ("x-scheme-handler/http", "x-scheme-handler/https", "text/html")
+    for mime_type in handlers:
+        try:
+            result = subprocess.run(
+                [xdg_mime, "default", desktop_id, mime_type],
+                check=False,
+                capture_output=True,
+                text=True,
+                timeout=10,
+            )
+        except (OSError, subprocess.SubprocessError) as error:
+            notify("Browser picker", f"Could not set default for {mime_type}: {error}")
+            return 1
+        if result.returncode != 0:
+            detail = result.stderr.strip() or result.stdout.strip() or f"exit status {result.returncode}"
+            notify("Browser picker", f"Could not set default for {mime_type}: {detail}")
+            return 1
+
+    xdg_settings = find_program("xdg-settings")
+    if xdg_settings:
+        try:
+            subprocess.run(
+                [xdg_settings, "set", "default-web-browser", desktop_id],
+                check=False,
+                capture_output=True,
+                text=True,
+                timeout=10,
+            )
+        except (OSError, subprocess.SubprocessError):
+            pass  # xdg-mime already set the URL and HTML handlers.
+
+    notify("Default browser changed", browser.name)
+    return 0
+
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Pick a browser, then focus or launch it from niri."
@@ -661,9 +779,9 @@ def main() -> int:
     parser.add_argument(
         "action",
         nargs="?",
-        choices=("pick", "focus", "list", "clear"),
+        choices=("pick", "default", "focus", "list", "clear"),
         default="focus",
-        help="pick a browser, focus the selected browser, list browsers, or clear selection",
+        help="pick a browser, set the system default, focus the selected browser, list browsers, or clear selection",
     )
     args = parser.parse_args()
 
@@ -672,9 +790,15 @@ def main() -> int:
         return list_browsers(browsers)
     if args.action == "clear":
         return clear_selection()
-    if args.action == "pick":
+    if args.action in {"pick", "default"}:
         browser = pick_browser(browsers)
-        return 1 if browser is None else focus_or_launch(browser)
+        if browser is None:
+            return 1
+        if args.action == "default":
+            return set_system_default(browser)
+        # Keep xdg-open shortcuts (such as Mod+M) in sync with the picked browser.
+        set_system_default(browser)
+        return focus_or_launch(browser)
     return focus_browser()
 
 

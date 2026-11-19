@@ -1,0 +1,39 @@
+# Tofi launcher settings.
+font = "Monaspace Neon NF"
+font-size = 14
+
+prompt-text = "apps: "
+{{ if has .chezmoi.hostname .everforestHosts -}}
+# Everforest Light
+background-color = #fdf6e3
+text-color = #5c6a72
+prompt-color = #5c6a72
+input-color = #5c6a72
+placeholder-color = #829181
+default-result-color = #5c6a72
+selection-color = #5c6a72
+selection-background = #e0e5c9
+selection-match-color = #8da101
+{{ end -}}
+
+outline-width = 0
+border-width = 1
+{{ if has .chezmoi.hostname .everforestHosts -}}
+border-color = #8da101
+{{ end -}}
+corner-radius = 0
+
+width = 30%
+height = 100%
+anchor = left
+margin-top = 0
+margin-left = 0
+padding-top = 12
+padding-bottom = 12
+padding-left = 16
+padding-right = 16
+
+fuzzy-match = true
+drun-launch = true
+hide-cursor = true
+history = true

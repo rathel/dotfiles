@@ -1,102 +1,102 @@
-# Catppuccin Mocha
+# Everforest Light, medium contrast
 colourful: true
 
 filekinds:
-  normal: {foreground: "#cdd6f4"}
-  directory: {foreground: "#74c7ec"}
-  symlink: {foreground: "#74c7ec"}
-  pipe: {foreground: "#585b70"}
-  block_device: {foreground: "#f9e2af"}
-  char_device: {foreground: "#f9e2af"}
-  socket: {foreground: "#585b70"}
-  special: {foreground: "#74c7ec"}
-  executable: {foreground: "#89b4fa"}
-  mount_point: {foreground: "#89b4fa"}
+  normal: {foreground: "#5c6a72"}
+  directory: {foreground: "#3a94c5"}
+  symlink: {foreground: "#35a77c"}
+  pipe: {foreground: "#829181"}
+  block_device: {foreground: "#dfa000"}
+  char_device: {foreground: "#dfa000"}
+  socket: {foreground: "#829181"}
+  special: {foreground: "#35a77c"}
+  executable: {foreground: "#8da101"}
+  mount_point: {foreground: "#3a94c5"}
 
 perms:
-  user_read: {foreground: "#74c7ec", is_bold: true}
-  user_write: {foreground: "#f9e2af", is_bold: true}
-  user_execute_file: {foreground: "#89b4fa", is_bold: true}
-  user_execute_other: {foreground: "#89b4fa", is_bold: true}
-  group_read: {foreground: "#74c7ec"}
-  group_write: {foreground: "#f9e2af"}
-  group_execute: {foreground: "#89b4fa"}
-  other_read: {foreground: "#74c7ec"}
-  other_write: {foreground: "#f9e2af"}
-  other_execute: {foreground: "#89b4fa"}
-  special_user_file: {foreground: "#585b70"}
-  special_other: {foreground: "#f38ba8"}
-  attribute: {foreground: "#585b70"}
+  user_read: {foreground: "#35a77c", is_bold: true}
+  user_write: {foreground: "#dfa000", is_bold: true}
+  user_execute_file: {foreground: "#8da101", is_bold: true}
+  user_execute_other: {foreground: "#8da101", is_bold: true}
+  group_read: {foreground: "#35a77c"}
+  group_write: {foreground: "#dfa000"}
+  group_execute: {foreground: "#8da101"}
+  other_read: {foreground: "#35a77c"}
+  other_write: {foreground: "#dfa000"}
+  other_execute: {foreground: "#8da101"}
+  special_user_file: {foreground: "#829181"}
+  special_other: {foreground: "#f85552"}
+  attribute: {foreground: "#829181"}
 
 size:
-  major: {foreground: "#cdd6f4"}
-  minor: {foreground: "#74c7ec"}
-  number_byte: {foreground: "#585b70"}
-  number_kilo: {foreground: "#74c7ec"}
-  number_mega: {foreground: "#74c7ec"}
-  number_giga: {foreground: "#74c7ec"}
-  number_huge: {foreground: "#585b70"}
-  unit_byte: {foreground: "#585b70"}
-  unit_kilo: {foreground: "#74c7ec"}
-  unit_mega: {foreground: "#74c7ec"}
-  unit_giga: {foreground: "#74c7ec"}
-  unit_huge: {foreground: "#585b70"}
+  major: {foreground: "#5c6a72"}
+  minor: {foreground: "#35a77c"}
+  number_byte: {foreground: "#829181"}
+  number_kilo: {foreground: "#35a77c"}
+  number_mega: {foreground: "#35a77c"}
+  number_giga: {foreground: "#35a77c"}
+  number_huge: {foreground: "#829181"}
+  unit_byte: {foreground: "#829181"}
+  unit_kilo: {foreground: "#35a77c"}
+  unit_mega: {foreground: "#35a77c"}
+  unit_giga: {foreground: "#35a77c"}
+  unit_huge: {foreground: "#829181"}
 
 users:
-  user_you: {foreground: "#cdd6f4"}
-  user_root: {foreground: "#f38ba8"}
-  user_other: {foreground: "#585b70"}
-  group_yours: {foreground: "#bac2de"}
-  group_other: {foreground: "#585b70"}
-  group_root: {foreground: "#f38ba8"}
+  user_you: {foreground: "#5c6a72"}
+  user_root: {foreground: "#f85552"}
+  user_other: {foreground: "#829181"}
+  group_yours: {foreground: "#5c6a72"}
+  group_other: {foreground: "#829181"}
+  group_root: {foreground: "#f85552"}
 
 links:
-  normal: {foreground: "#74c7ec"}
-  multi_link_file: {foreground: "#74c7ec"}
+  normal: {foreground: "#35a77c"}
+  multi_link_file: {foreground: "#35a77c"}
 
 git:
-  new: {foreground: "#89b4fa"}
-  modified: {foreground: "#f9e2af"}
-  deleted: {foreground: "#f38ba8"}
-  renamed: {foreground: "#74c7ec"}
-  typechange: {foreground: "#585b70"}
-  ignored: {foreground: "#585b70"}
-  conflicted: {foreground: "#f38ba8"}
+  new: {foreground: "#8da101"}
+  modified: {foreground: "#dfa000"}
+  deleted: {foreground: "#f85552"}
+  renamed: {foreground: "#35a77c"}
+  typechange: {foreground: "#829181"}
+  ignored: {foreground: "#829181"}
+  conflicted: {foreground: "#f85552"}
 
 git_repo:
-  branch_main: {foreground: "#74c7ec"}
-  branch_other: {foreground: "#585b70"}
-  git_clean: {foreground: "#89b4fa"}
-  git_dirty: {foreground: "#f38ba8"}
+  branch_main: {foreground: "#35a77c"}
+  branch_other: {foreground: "#829181"}
+  git_clean: {foreground: "#8da101"}
+  git_dirty: {foreground: "#f85552"}
 
 security_context:
-  colon: {foreground: "#585b70"}
-  user: {foreground: "#74c7ec"}
-  role: {foreground: "#585b70"}
-  typ: {foreground: "#89b4fa"}
-  range: {foreground: "#74c7ec"}
+  colon: {foreground: "#829181"}
+  user: {foreground: "#35a77c"}
+  role: {foreground: "#829181"}
+  typ: {foreground: "#8da101"}
+  range: {foreground: "#35a77c"}
 
 file_type:
-  image: {foreground: "#585b70"}
-  video: {foreground: "#f38ba8"}
-  music: {foreground: "#89b4fa"}
-  lossless: {foreground: "#74c7ec"}
-  crypto: {foreground: "#f9e2af"}
-  document: {foreground: "#cdd6f4"}
-  compressed: {foreground: "#f9e2af"}
-  temp: {foreground: "#f38ba8"}
-  compiled: {foreground: "#74c7ec"}
-  source: {foreground: "#74c7ec"}
+  image: {foreground: "#829181"}
+  video: {foreground: "#f85552"}
+  music: {foreground: "#8da101"}
+  lossless: {foreground: "#35a77c"}
+  crypto: {foreground: "#dfa000"}
+  document: {foreground: "#5c6a72"}
+  compressed: {foreground: "#dfa000"}
+  temp: {foreground: "#f85552"}
+  compiled: {foreground: "#35a77c"}
+  source: {foreground: "#35a77c"}
 
-punctuation: {foreground: "#585b70"}
-date: {foreground: "#f9e2af"}
-inode: {foreground: "#cdd6f4"}
-blocks: {foreground: "#585b70"}
-header: {foreground: "#bac2de"}
-octal: {foreground: "#74c7ec"}
-flags: {foreground: "#74c7ec"}
+punctuation: {foreground: "#829181"}
+date: {foreground: "#dfa000"}
+inode: {foreground: "#5c6a72"}
+blocks: {foreground: "#829181"}
+header: {foreground: "#5c6a72"}
+octal: {foreground: "#35a77c"}
+flags: {foreground: "#35a77c"}
 
-symlink_path: {foreground: "#74c7ec"}
-control_char: {foreground: "#f9e2af"}
-broken_symlink: {foreground: "#f38ba8"}
-broken_path_overlay: {foreground: "#585b70"}
+symlink_path: {foreground: "#35a77c"}
+control_char: {foreground: "#dfa000"}
+broken_symlink: {foreground: "#f85552"}
+broken_path_overlay: {foreground: "#829181"}

@@ -13,7 +13,7 @@ from typing import Any, Optional
 
 POLL_INTERVAL = 1.0
 QUERY_TIMEOUT = 2.0
-LOCK_COMMAND = "swaylock -f -c 192324"
+LOCK_COMMAND = "swaylock -f"
 SHADOW_WINDOWS = {"Shadow PC", "Shadow PC - Display"}
 SHADOW_PROCESSES = ("ShadowPCDisplay", "shadow-launcher")
 

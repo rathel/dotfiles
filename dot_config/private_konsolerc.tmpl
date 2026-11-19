@@ -1,0 +1,10 @@
+[General]
+ConfigVersion=1
+
+[UiSettings]
+ColorScheme=
+
+{{ if has .chezmoi.hostname .everforestHosts -}}
+[Desktop Entry]
+DefaultProfile=FootEverforestLight.profile
+{{ end -}}

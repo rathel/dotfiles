@@ -8,7 +8,20 @@ docs/**
 # Repository-only agent instructions
 AGENTS.md
 
+# These custom layouts depend on their palettes; leave the entire files
+# unmanaged on other hosts instead of overwriting their configuration.
+{{ if not (has .chezmoi.hostname .everforestHosts) }}
+.config/starship/starship.toml
+.config/rofi/config.rasi
+.config/eza/theme.yml
+{{ end }}
+
+# Keep Plasma configuration and machine-specific panel state local.
+.config/plasmarc
+.config/plasma-org.kde.plasma.desktop-appletsrc
+
 # Pi credentials and machine-local state
+.pi/agent/settings.json
 .pi/agent/auth.json
 .pi/agent/mcp.json
 .pi/agent/models.json

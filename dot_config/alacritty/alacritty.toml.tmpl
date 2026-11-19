@@ -1,7 +1,9 @@
 # ~/.config/alacritty/alacritty.toml
 
+{{ if has .chezmoi.hostname .everforestHosts -}}
 [general]
-import = ["catppuccin-mocha.toml"]
+import = ["everforest-light.toml"]
+{{ end -}}
 
 [window]
 opacity = 1.0

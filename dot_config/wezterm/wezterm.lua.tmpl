@@ -28,23 +28,24 @@ config.window_close_confirmation = "AlwaysPrompt"
 config.default_cursor_style = "SteadyBlock"
 config.cursor_blink_rate = 0
 
--- Catppuccin Mocha
+{{ if has .chezmoi.hostname .everforestHosts }}
+-- Everforest Light, medium contrast.
 local mocha = {
-  background = "#1e1e2e",
-  background_alt = "#181825",
-  surface = "#313244",
-  selection = "#45475a",
-  border = "#585b70",
-  accent = "#89b4fa",
-  foreground = "#cdd6f4",
-  bright = "#bac2de",
-  muted = "#6c7086",
-  info = "#74c7ec",
-  warning = "#f9e2af",
-  error = "#f38ba8",
-  green = "#a6e3a1",
-  magenta = "#cba6f7",
-  orange = "#fab387",
+  background = "#fdf6e3",
+  background_alt = "#5c6a72",
+  surface = "#efebd4",
+  selection = "#e0e5c9",
+  border = "#a6b0a0",
+  accent = "#3a94c5",
+  foreground = "#5c6a72",
+  bright = "#5c6a72",
+  muted = "#939f91",
+  info = "#35a77c",
+  warning = "#dfa000",
+  error = "#f85552",
+  green = "#8da101",
+  magenta = "#df69ba",
+  orange = "#f57d26",
 }
 
 config.colors = {
@@ -106,12 +107,14 @@ config.colors = {
   },
 }
 
+{{ end }}
 -- Top powerline tab bar
 config.use_fancy_tab_bar = false
 config.tab_bar_at_bottom = false
 config.hide_tab_bar_if_only_one_tab = true
 config.show_new_tab_button_in_tab_bar = false
 
+{{ if has .chezmoi.hostname .everforestHosts }}
 local left_arrow = wezterm.nerdfonts.pl_right_hard_divider
 local right_arrow = wezterm.nerdfonts.pl_left_hard_divider
 wezterm.on("format-tab-title", function(tab, _, _, _, hover)
@@ -143,6 +146,7 @@ wezterm.on("format-tab-title", function(tab, _, _, _, hover)
     { Text = right_arrow },
   }
 end)
+{{ end }}
 
 -- Handy keybinds
 config.keys = {

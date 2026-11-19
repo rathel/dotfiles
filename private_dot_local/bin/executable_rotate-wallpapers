@@ -1,47 +1,293 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-wallpaper_dir="$HOME/Wallpapers"
+script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+wallpaper_dir="${WALLPAPER_DIR:-$HOME/Wallpapers}"
+output_1="${WALLPAPER_OUTPUT_1:-}"
+output_2="${WALLPAPER_OUTPUT_2:-}"
+single_monitor="${SINGLE_MONITOR:-0}"
 state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/wallpaper-rotation"
-state_file="$state_dir/last-pair"
-mkdir -p "$state_dir"
-mapfile -d '' images < <(fd -0 -t f -e jpg -e jpeg -e png -e webp -e bmp . "$wallpaper_dir" | sort -z)
-((${#images[@]} >= 2)) || { echo "Need at least two images in $wallpaper_dir" >&2; exit 1; }
 
-last_dp2=''
-last_dp1=''
-if [[ -r "$state_file" ]]; then
-  read -r last_dp2 last_dp1 < "$state_file" || true
-fi
+die() {
+  printf 'rotate-wallpapers: %s\n' "$*" >&2
+  exit 1
+}
+
+collect_images() {
+  if command -v fd >/dev/null 2>&1; then
+    fd -0 -t f -e jpg -e jpeg -e png -e webp -e bmp . "$wallpaper_dir" 2>/dev/null | sort -z
+  else
+    find "$wallpaper_dir" -type f \
+      \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' -o -iname '*.bmp' \) \
+      -print0 2>/dev/null | sort -z
+  fi
+}
+
+load_images() {
+  mapfile -d '' -t images < <(collect_images)
+}
 
 pick() {
-  local avoid="$1" candidate
+  local avoid_1="${1:-}"
+  local avoid_2="${2:-}"
+  local candidate
   local -a choices=()
-  mapfile -d '' choices < <(printf '%s\0' "${images[@]}" | shuf -z)
+
+  mapfile -d '' -t choices < <(printf '%s\0' "${images[@]}" | shuf -z)
   for candidate in "${choices[@]}"; do
-    [[ "$candidate" != "$avoid" ]] && { printf '%s' "$candidate"; return; }
+    [[ "$candidate" == "$avoid_1" || "$candidate" == "$avoid_2" ]] && continue
+    printf '%s' "$candidate"
+    return 0
   done
   printf '%s' "${choices[0]}"
 }
 
-# Set SINGLE_MONITOR=1 to use one rotating image on all connected outputs.
-if [[ "${SINGLE_MONITOR:-0}" == 1 ]]; then
-  image="$(pick "$last_dp1")"
-  printf '%s %s\n' "$image" "$image" > "$state_file"
+resolve_swaybg() {
+  if [[ -n "${SWAYBG_BIN:-}" ]]; then
+    if [[ "$SWAYBG_BIN" == */* ]]; then
+      swaybg_bin="$SWAYBG_BIN"
+    else
+      swaybg_bin="$(command -v "$SWAYBG_BIN" || true)"
+    fi
+  elif [[ -x "$script_dir/swaybg" ]]; then
+    # Keep using the locally installed build when the systemd user PATH does
+    # not include ~/.local/bin.
+    swaybg_bin="$script_dir/swaybg"
+  else
+    swaybg_bin="$(command -v swaybg || true)"
+  fi
 
-  pkill -x swaybg 2>/dev/null || true
-  sleep 0.2
-  "$HOME/.local/bin/swaybg" -m fill -i "$image" >/dev/null 2>&1 &
+  [[ -n "${swaybg_bin:-}" && -x "$swaybg_bin" ]] || \
+    die 'swaybg not found in PATH or beside rotate-wallpapers'
+}
+
+discover_miracle_outputs() {
+  command -v miraclemsg >/dev/null 2>&1 || return 1
+  command -v jq >/dev/null 2>&1 || return 1
+
+  local runtime_dir="${XDG_RUNTIME_DIR:-/run/user/$UID}"
+  local socket json
+  local -a sockets=()
+
+  [[ -n "${SWAYSOCK:-}" && -S "$SWAYSOCK" ]] && sockets+=("$SWAYSOCK")
+  [[ -n "${I3SOCK:-}" && -S "$I3SOCK" ]] && sockets+=("$I3SOCK")
+
+  shopt -s nullglob
+  sockets+=("$runtime_dir"/miracle-wm-ipc.*.sock)
+  shopt -u nullglob
+
+  for socket in "${sockets[@]}"; do
+    [[ -S "$socket" ]] || continue
+    if ! json="$(SWAYSOCK="$socket" I3SOCK="$socket" miraclemsg -r -t get_outputs 2>/dev/null)"; then
+      continue
+    fi
+    jq -e 'type == "array"' >/dev/null 2>&1 <<<"$json" || continue
+
+    # miraclemsg follows the i3 IPC convention and reads SWAYSOCK. Export the
+    # discovered socket so later IPC calls and manually launched runs agree.
+    SWAYSOCK="$socket"
+    I3SOCK="$socket"
+    export SWAYSOCK I3SOCK
+    jq -r 'map(select(.active == true and .power == true)) | sort_by([.rect.x, .rect.y]) | .[].name' <<<"$json"
+    return 0
+  done
+
+  return 1
+}
+
+discover_niri_outputs() {
+  command -v niri >/dev/null 2>&1 || return 1
+  command -v jq >/dev/null 2>&1 || return 1
+  niri msg -j outputs 2>/dev/null | jq -r 'keys[]'
+}
+
+# XFCE manages desktop backgrounds through xfconf rather than swaybg.
+desktop="${XDG_CURRENT_DESKTOP:-}"
+session="${DESKTOP_SESSION:-}"
+desktop_lower="${desktop,,}"
+desktop_upper="${desktop^^}"
+session_lower="${session,,}"
+
+# The systemd user manager may not inherit desktop-identification variables.
+# A live Enlightenment D-Bus service identifies the active session in that case.
+if [[ "$desktop_lower" == *enlightenment* || "$session_lower" == enlightenment* ]] || \
+   { [[ -z "$desktop" && -z "$session" ]] && command -v busctl >/dev/null 2>&1 && \
+     busctl --user call org.enlightenment.wm.service /org/enlightenment/wm/RemoteObject \
+       org.enlightenment.wm.Core Version >/dev/null 2>&1; }; then
+  for cmd in busctl xrandr magick edje_cc shuf sort; do
+    command -v "$cmd" >/dev/null 2>&1 || die "$cmd not found in PATH"
+  done
+  bus=(busctl --user call org.enlightenment.wm.service /org/enlightenment/wm/RemoteObject)
+  bg_interface=org.enlightenment.wm.Desktop.Background
+  "${bus[@]}" "$bg_interface" List >/dev/null || \
+    die 'enable the DBus Extension module in Enlightenment settings'
+  desktop_count="$("${bus[@]}" org.enlightenment.wm.Desktop GetVirtualCount)"
+  read -r _ desk_width desk_height <<<"$desktop_count"
+  [[ "$desk_width" =~ ^[1-9][0-9]*$ && "$desk_height" =~ ^[1-9][0-9]*$ ]] || \
+    die 'could not determine Enlightenment desktop count'
+  mapfile -t monitors < <(xrandr --listmonitors | awk 'NR > 1 {for (i=1; i<=NF; i++) if ($i ~ /^[0-9]+\/[0-9]+x[0-9]+\/[0-9]+\+/) {print $i; break}}')
+  ((${#monitors[@]})) || die 'no connected monitors found'
+  load_images
+  ((${#images[@]})) || die "need at least one image in $wallpaper_dir"
+  mkdir -p "$state_dir/enlightenment"
+  state_file="$state_dir/last-enlightenment"
+  previous=()
+  [[ ! -r "$state_file" ]] || mapfile -d '' -t previous < "$state_file"
+  slot=$(( (${previous[0]:-0} + 1) % 3 ))
+  selected=()
+  files=()
+  for i in "${!monitors[@]}"; do
+    if [[ "$single_monitor" == 1 && $i -gt 0 ]]; then
+      image="${selected[0]}"
+    else
+      prior_selected=""
+      (( i == 0 )) || prior_selected="${selected[i-1]}"
+      image="$(pick "${previous[i+1]:-}" "$prior_selected")"
+      if [[ $i -gt 0 && "$image" == "${selected[i-1]}" && ${#images[@]} -gt 1 ]]; then
+        image="$(pick "${selected[i-1]}")"
+      fi
+    fi
+    selected+=("$image")
+    geometry="${monitors[i]}"
+    width="${geometry%%/*}"
+    height="${geometry#*x}"
+    height="${height%%/*}"
+    [[ "$width" =~ ^[1-9][0-9]*$ && "$height" =~ ^[1-9][0-9]*$ ]] || die "invalid monitor geometry: $geometry"
+    work="$state_dir/enlightenment/work-$slot-$i"
+    mkdir -p "$work"
+    magick "${image}[0]" -auto-orient -resize "${width}x${height}^" -gravity center -extent "${width}x${height}" "$work/image.png"
+    printf '%s\n' 'images { image: "image.png" COMP; }' \
+      'collections { group { name: "e/desktop/background"; data.item: "noanimation" "1"; parts { part { name: "bg"; mouse_events: 0; description { state: "default" 0.0; image.normal: "image.png"; } } } } }' > "$work/background.edc"
+    edje_cc -id "$work" "$work/background.edc" "$work/background.edj" >/dev/null
+    files+=("$work/background.edj")
+  done
+  for i in "${!monitors[@]}"; do
+    for ((x=0; x<desk_width; x++)); do
+      for ((y=0; y<desk_height; y++)); do
+        "${bus[@]}" "$bg_interface" Add iiis "$i" "$x" "$y" "${files[i]}" >/dev/null
+      done
+    done
+  done
+  printf '%s\0' "$slot" "${selected[@]}" > "$state_file"
   exit 0
 fi
 
-dp2="$(pick "$last_dp2")"
-dp1="$(pick "$last_dp1")"
-[[ "$dp1" != "$dp2" ]] || dp1="$(pick "$dp1")"
-printf '%s %s\n' "$dp2" "$dp1" > "$state_file"
+if [[ ":${desktop_upper}:" == *:XFCE:* || "$session_lower" == xfce* ]]; then
+  for cmd in xfconf-query xrandr shuf sort; do
+    command -v "$cmd" >/dev/null 2>&1 || die "$cmd not found in PATH"
+  done
 
-# Replace the pair installed by the previous run.
+  if [[ "$single_monitor" != 1 && ( -n "$output_1" || -n "$output_2" ) ]]; then
+    [[ -n "$output_1" && -n "$output_2" ]] || \
+      die 'set both WALLPAPER_OUTPUT_1 and WALLPAPER_OUTPUT_2, or neither'
+    outputs=("$output_1" "$output_2")
+  else
+    mapfile -t outputs < <(xrandr --query | awk '$2 == "connected" {print $1}')
+  fi
+  ((${#outputs[@]})) || die 'no connected outputs found'
+
+  load_images
+  ((${#images[@]})) || die "need at least one image in $wallpaper_dir"
+
+  mapfile -t properties < <(xfconf-query -c xfce4-desktop -l)
+  mkdir -p "$state_dir"
+  state_file="$state_dir/last-xfce"
+  previous=()
+  [[ ! -r "$state_file" ]] || mapfile -d '' -t previous < "$state_file"
+  selected=()
+
+  for i in "${!outputs[@]}"; do
+    if [[ "$single_monitor" == 1 && $i -gt 0 ]]; then
+      image="${selected[0]}"
+    else
+      mapfile -d '' -t choices < <(printf '%s\0' "${images[@]}" | shuf -z)
+      image="${choices[0]}"
+      for candidate in "${choices[@]}"; do
+        if [[ ${#images[@]} -gt 1 && "$candidate" == "${previous[i]:-}" ]]; then continue; fi
+        if [[ ${#images[@]} -gt 1 && $i -gt 0 && "$candidate" == "${selected[i-1]}" ]]; then continue; fi
+        image="$candidate"
+        break
+      done
+    fi
+    selected+=("$image")
+    matched=0
+    prefix="/backdrop/screen0/monitor${outputs[i]}/workspace"
+    for property in "${properties[@]}"; do
+      if [[ "$property" == "$prefix"*/last-image ]]; then
+        xfconf-query -c xfce4-desktop -p "$property" -s "$image"
+        matched=1
+      fi
+    done
+    if (( ! matched )); then
+      xfconf-query -c xfce4-desktop -p "${prefix}0/last-image" -n -t string -s "$image"
+    fi
+  done
+  printf '%s\0' "${selected[@]}" > "$state_file"
+  exit 0
+fi
+
+resolve_swaybg
+
+# Miracle-WM exposes i3-compatible IPC, so use its output names instead of
+# asking niri for them. Explicit output names still take precedence.
+if [[ "$single_monitor" != 1 && -z "$output_1" && -z "$output_2" ]]; then
+  outputs=()
+  if [[ "$desktop_lower" == *miracle* || "$session_lower" == miracle* ]]; then
+    mapfile -t outputs < <(discover_miracle_outputs || true)
+  elif [[ "$desktop_lower" == *niri* || "$session_lower" == niri* ]]; then
+    mapfile -t outputs < <(discover_niri_outputs || true)
+  else
+    # Some terminals do not preserve desktop-session variables. A live
+    # Miracle IPC socket is enough to identify and query Miracle-WM.
+    mapfile -t outputs < <(discover_miracle_outputs || true)
+    if ((${#outputs[@]} != 2)); then
+      mapfile -t outputs < <(discover_niri_outputs || true)
+    fi
+  fi
+
+  if ((${#outputs[@]} == 2)); then
+    output_1="${outputs[0]}"
+    output_2="${outputs[1]}"
+  else
+    printf 'rotate-wallpapers: could not discover two outputs; using one image on all outputs\n' >&2
+    single_monitor=1
+  fi
+elif [[ "$single_monitor" != 1 && ( -z "$output_1" || -z "$output_2" ) ]]; then
+  die 'set both WALLPAPER_OUTPUT_1 and WALLPAPER_OUTPUT_2, or neither'
+fi
+
+mkdir -p "$state_dir"
+state_file="$state_dir/last-pair"
+load_images
+if [[ "$single_monitor" == 1 ]]; then
+  ((${#images[@]} >= 1)) || die "need at least one image in $wallpaper_dir"
+else
+  ((${#images[@]} >= 2)) || die "need at least two images in $wallpaper_dir"
+fi
+
+previous=()
+if [[ -r "$state_file" ]]; then
+  mapfile -d '' -t previous < "$state_file"
+fi
+last_output_1="${previous[0]:-}"
+last_output_2="${previous[1]:-}"
+
+# Replace the pair installed by the previous run. This intentionally stops
+# existing swaybg wallpaper processes before starting the new pair.
 pkill -x swaybg 2>/dev/null || true
 sleep 0.2
-"$HOME/.local/bin/swaybg" -m fill -o DP-2 -i "$dp2" >/dev/null 2>&1 &
-"$HOME/.local/bin/swaybg" -m fill -o DP-1 -i "$dp1" >/dev/null 2>&1 &
+
+if [[ "$single_monitor" == 1 ]]; then
+  image="$(pick "$last_output_1")"
+  printf '%s\0%s\0' "$image" "$image" > "$state_file"
+  "$swaybg_bin" -m fill -i "$image" >/dev/null 2>&1 &
+else
+  image_1="$(pick "$last_output_1")"
+  image_2="$(pick "$image_1" "$last_output_2")"
+  if [[ "$image_2" == "$image_1" && ${#images[@]} -gt 1 ]]; then
+    image_2="$(pick "$image_1")"
+  fi
+  printf '%s\0%s\0' "$image_1" "$image_2" > "$state_file"
+  "$swaybg_bin" -m fill -o "$output_1" -i "$image_1" >/dev/null 2>&1 &
+  "$swaybg_bin" -m fill -o "$output_2" -i "$image_2" >/dev/null 2>&1 &
+fi

@@ -48,15 +48,14 @@ These are the dependencies for the normal shell, Niri, Noctalia, and helper-scri
 - **General tools**: `curl` and `python3`.
 - **Optional Fish enhancements**: `zoxide`, `direnv`, and `carapace`; the Fish
   config initializes them only when they are present.
-- **Fonts and cursors**: Monaspace Neon NF and the Catppuccin Mocha Mauve cursor theme (`catppuccin-mocha-mauve-cursors`). Install the cursor assets from the Catppuccin cursors releases before selecting the theme; the release archive requires `unzip`.
-- **Icons**: Papirus-Dark, with Catppuccin Papirus folders applied using the `cat-mocha-mauve` variant. Install Papirus and the folder assets, then use the Papirus `papirus-folders` helper before selecting the theme.
-- **GTK colors**: a local Catppuccin Mocha GTK3/GTK4 stylesheet is managed under `~/.local/share/themes/Catppuccin-Mocha`.
+- **Fonts and cursors**: Monaspace Neon NF; GTK settings select `Nordic-cursors`, while Niri selects `catppuccin-mocha-mauve-cursors`.
+- **Icons and GTK colors**: allowlisted GTK settings select `Nordic-green` icons and the managed Adwaita-based `Everforest-Light` GTK theme. GTK4/libadwaita application support varies. Papirus and other managed GTK styles remain available. Install selected icons separately where they are not managed.
 
 ## Configured terminal emulators
 
 The repository configures several terminals, but they are alternatives rather
 than all being required. `foot` is used most often; Niri's default terminal
-binding launches `kitty`, and the editor helper prefers `alacritty`. `ghostty`,
+binding launches `kitty`. `ghostty`,
 `konsole`, and `wezterm` are additional configured options.
 
 - `alacritty`
@@ -76,7 +75,17 @@ The Niri template attempts to start these programs when available:
 - A locally built `niri-shadow-guard` binary at
   `~/git/niri-shadow-guard-gui-src/target/release/niri-shadow-guard` on hosts
   other than `archlinux-beelink`.
-- `awww` is the preferred wallpaper backend; `swaybg` is the fallback.
+- At startup, an installed `wallpaper-rotate.service` is preferred. Otherwise,
+  the managed `wallpaper.sh` uses `awww`, falling back to `swaybg`. Its image
+  defaults to a file under `~/Wallpapers`; set `WALLPAPER_PATH` to override it.
+  The separate `rotate-wallpapers` helper uses `fd` or `find`, plus `shuf` and
+  `sort`. On Niri or Miracle-WM it uses `swaybg` and optionally `jq` with
+  `niri` or `miraclemsg` for output discovery; it falls back to one image on all
+  outputs if two cannot be discovered. XFCE uses `xfconf-query` and `xrandr`;
+  Enlightenment uses `busctl`, `xrandr`, ImageMagick `magick`, and `edje_cc`.
+  Set `WALLPAPER_DIR` to change the image directory, both `WALLPAPER_OUTPUT_1`
+  and `WALLPAPER_OUTPUT_2` to choose outputs explicitly, `SINGLE_MONITOR=1` to
+  use one image on all outputs, or `SWAYBG_BIN` to select a swaybg executable.
 
 Noctalia provides the active bar and notification server, using the session's
 PipeWire/WirePlumber, NetworkManager, BlueZ, and other desktop services.
@@ -135,7 +144,6 @@ The following are the non-obvious dependencies of the scripts under
 | --- | --- |
 | `niri-app`, window switching, screenshots | `niri`, `fuzzel`, `jq`, `notify-send` for error notifications |
 | Desktop launcher cache | `fd`, `sk` or `fzf`, `awk`, `findmnt`, `sha256sum`, `stat`, `xargs` |
-| Chezmoi editors | `chezmoi`, `sk` or `fzf`, `bat` (optional), `git`, an editor, and a terminal; `cm-edit` accepts `tofi` or `fuzzel`, and `notify-send` is used for errors |
 | PDF launcher | `fd`, `sk` or `fzf`, `zathura`, `notify-send` |
 | Streaming-service launcher | `fuzzel`, `xdg-open` (`xdg-utils`), and optionally `notify-send` |
 | Wallpaper launcher | `awww` **or** `swaybg` |
@@ -145,7 +153,6 @@ The following are the non-obvious dependencies of the scripts under
 | SSH host picker | `fuzzel`, a terminal (defaults to `foot`), `ssh`, `python3`, `herdr`, and optional `tmux` for the special host |
 | Microsoft Edge installer | `curl`, `gzip`, `awk`, `ar` (`binutils`), `tar`, and `sha256sum` |
 | Desktop-entry creator | `desktop-file-validate` and `update-desktop-database` are optional; `chezmoi` is used when available |
-| Thunderbird backup | `pgrep`, `pkill`, `tar`, and `xz` |
 | QEMU launcher | `qemu-system-x86_64` and `qemu-img` |
 | `infisical-env` Fish function | `infisical`, `jq`, and a local Infisical project configuration |
 | Pi launcher and Codex meter | `pi`, a terminal, Python, and the OpenAI Codex CLI |
@@ -168,8 +175,10 @@ to apply the core dotfiles:
   Linuxbrew are sourced only when their local installations exist.
 - `ollama-chat` uses only Python's standard library and connects to a remote
   Ollama service; a local Ollama installation is not required.
-- Obsidian, Discord, Beeper, Steam's external Fuzzel launcher, Shadow PC, and
-  local AppImages are host-specific applications referenced by the Niri binds.
+- Niri's Obsidian, Discord, and Beeper bindings prefer local AppImages or
+  installs and fall back to commands on `PATH`. Steam's external Fuzzel launcher
+  is used when present with Infisical; otherwise the binding launches Steam.
+  Shadow PC and the Vivobook Caddy shortcut remain optional host-specific integrations.
 
 ## Legacy and deliberately omitted dependencies
 

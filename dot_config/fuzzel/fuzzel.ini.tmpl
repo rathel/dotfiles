@@ -1,6 +1,8 @@
 [main]
 font=Monaspace Neon NF:size=14
-include={{ .chezmoi.homeDir }}/.config/fuzzel/themes/catppuccin-mocha.ini
+{{ if has .chezmoi.hostname .everforestHosts -}}
+include={{ .chezmoi.homeDir }}/.config/fuzzel/themes/everforest-light.ini
+{{ end -}}
 dpi-aware=auto
 
 # Fuzzel uses character/row units rather than percentages.

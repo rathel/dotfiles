@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Everforest Light
+Comment=Light Everforest colors based on Adwaita
+
+[X-GNOME-Metatheme]
+GtkTheme=Everforest-Light

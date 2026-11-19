@@ -1,0 +1,18 @@
+# Qt integration for the niri session.
+tool_button_style=ToolButtonTextBesideIcon
+
+{{ if has .chezmoi.hostname .everforestHosts -}}
+[Palette]
+base_color=#fdf6e3
+highlight_color=#e0e5c9
+highlighted_text_color=#5c6a72
+link_color=#3a94c5
+link_visited_color=#df69ba
+text_color=#5c6a72
+window_color=#fdf6e3
+window_text_color=#5c6a72
+tooltip_base_color=#efebd4
+tooltip_text_color=#5c6a72
+{{ end }}
+[Qt]
+font="Monaspace Neon NF,10,-1,5,400,0,0,0,0,0,0,0,0,0,1"

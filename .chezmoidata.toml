@@ -1,0 +1,2 @@
+# Machines that opt in to the Everforest Light theme.
+everforestHosts = ["fedora-desktop", "fedora-g750jh"]

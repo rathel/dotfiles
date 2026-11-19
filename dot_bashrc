@@ -18,7 +18,7 @@ fi
 
 # Make the active local Wayland/Xwayland displays available to shells started
 # outside the graphical niri session (for example, SSH and coding agents).
-if [[ -z "${WAYLAND_DISPLAY:-}" && -n "${XDG_RUNTIME_DIR:-}" ]]; then
+if [[ $- == *i* && -z "${WAYLAND_DISPLAY:-}" && -n "${XDG_RUNTIME_DIR:-}" ]]; then
     for _wayland_socket in "$XDG_RUNTIME_DIR"/wayland-[0-9]*; do
         if [[ -S "$_wayland_socket" ]]; then
             export WAYLAND_DISPLAY="${_wayland_socket##*/}"
@@ -26,15 +26,7 @@ if [[ -z "${WAYLAND_DISPLAY:-}" && -n "${XDG_RUNTIME_DIR:-}" ]]; then
         fi
     done
 fi
-if [[ -z "${DISPLAY:-}" ]]; then
-    for _x_socket in /tmp/.X11-unix/X*; do
-        if [[ -S "$_x_socket" ]]; then
-            export DISPLAY=":${_x_socket##*X}"
-            break
-        fi
-    done
-fi
-unset _wayland_socket _x_socket
+unset _wayland_socket
 
 # Use the running Emacs daemon for commands that need the default editor.
 # The empty alternate editor starts a daemon if the user service is not up.
@@ -55,6 +47,13 @@ if [ -d ~/.bashrc.d ]; then
     done
 fi
 unset rc
+
+# Update Herdr tab names promptly when Bash commands start.
+for _f in "$HOME"/.config/herdr/plugins/github-installations/herdr-automatic-rename-*/*/checkout/shell/hook.bash \
+          "$HOME"/.config/herdr/plugins/github/herdr-automatic-rename-*/shell/hook.bash; do
+    [ -r "$_f" ] && { source "$_f"; break; }
+done
+unset _f
 
 # Start Fish for interactive Bash sessions. Do not use an exported guard here:
 # Herdr inherits the environment from Fish, so a guard would keep every new
@@ -87,7 +86,6 @@ PATH="${_qoder_dispatcher_entry}${_qoder_dispatcher_tail}"
 export PATH
 unset _qoder_dispatcher_entry _qoder_dispatcher_rest _qoder_dispatcher_tail _qoder_dispatcher_part _qoder_dispatcher_more
 # END QODER_DISPATCHER_PATH v1
-
 
 # Added by Antigravity CLI installer
 export PATH="$HOME/.bun/bin:$HOME/.local/bin:$PATH"

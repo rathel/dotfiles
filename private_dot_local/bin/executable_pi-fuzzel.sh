@@ -13,7 +13,7 @@ if [[ -z "$pi_command" ]]; then
     exit 1
 fi
 
-if ! prompt=$(fuzzel --dmenu --prompt-only='pi: '); then
+if ! prompt=$(fuzzel --dmenu --anchor=center --prompt-only='pi: '); then
     # Escape cancels the fuzzel prompt.
     exit 0
 fi

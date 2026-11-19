@@ -39,7 +39,9 @@
 (load-theme 'catppuccin-mocha t)
 
 ;; Increase the default text size from Emacs's 10-point default to 12 points.
-(set-face-attribute 'default nil :height 120)
+(set-face-attribute 'default nil :family "Monaspace Neon NF" :height 120)
+(set-face-attribute 'fixed-pitch nil :family "Monaspace Neon NF")
+(set-face-attribute 'variable-pitch nil :family "Monaspace Neon NF")
 
 ;; Install Evil, Markdown, CSV, which-key, and Treemacs from GNU, NonGNU,
 ;; and MELPA

@@ -1,5 +1,10 @@
 if status is-interactive
-    # Commands to run in interactive sessions can go here
+    # Update Herdr tab names promptly when Fish commands start.
+    for _f in $HOME/.config/herdr/plugins/github-installations/herdr-automatic-rename-*/*/checkout/shell/hook.fish \
+              $HOME/.config/herdr/plugins/github/herdr-automatic-rename-*/shell/hook.fish
+        test -r "$_f"; and source "$_f"; and break
+    end
+    set -e _f
     set -g fish_key_bindings fish_vi_key_bindings
     # Use the running Emacs daemon for terminal editing.
     # The empty alternate editor starts a daemon if the user service is not up.

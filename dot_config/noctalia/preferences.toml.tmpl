@@ -5,9 +5,14 @@ enabled = false
 
 [shell]
 telemetry_enabled = true
+font_family = "Monaspace Neon NF"
 
+{{ if has .chezmoi.hostname .everforestHosts -}}
 [theme]
-builtin = "Catppuccin"
+source = "custom"
+custom_palette = "EverforestLight"
+mode = "light"
+{{ end -}}
 
 [wallpaper.default]
 path = "/usr/share/noctalia/assets/noctalia-wallpaper.png"

@@ -68,7 +68,7 @@ print_menu_entries() {
 
 if ! selected_index=$(
     print_menu_entries |
-        fuzzel --dmenu --only-match --index --minimal-lines --lines="${#services[@]}" --prompt='Streaming service: '
+        fuzzel --dmenu --only-match --index --match-mode=fzf --anchor=center --minimal-lines --lines="${#services[@]}" --prompt='Streaming service: '
 ); then
     exit 0
 fi

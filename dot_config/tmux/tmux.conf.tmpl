@@ -1,0 +1,23 @@
+set -g base-index 1
+set -g pane-base-index 1
+set -g renumber-windows on
+set -sg extended-keys on
+set -sg extended-keys-format csi-u
+
+{{ if has .chezmoi.hostname .everforestHosts }}
+# Everforest Light
+set -g status-style "bg=#fdf6e3,fg=#5c6a72"
+set -g status-left-length 40
+set -g status-right-length 80
+set -g status-left "#[bg=#8da101,fg=#fdf6e3,bold] #S #[default]"
+set -g status-right "#[fg=#35a77c]%Y-%m-%d #[fg=#3a94c5,bold]%H:%M "
+set -g window-status-format "#[bg=#fdf6e3,fg=#829181] #I:#W "
+set -g window-status-current-format "#[bg=#e0e5c9,fg=#5c6a72,bold] #I:#W "
+set -g window-status-bell-style "bg=#f85552,fg=#fdf6e3,bold"
+set -g pane-border-style "fg=#a6b0a0"
+set -g pane-active-border-style "fg=#8da101"
+set -g message-style "bg=#e0e5c9,fg=#5c6a72"
+set -g message-command-style "bg=#e0e5c9,fg=#3a94c5"
+set -g mode-style "bg=#e0e5c9,fg=#5c6a72"
+set -g clock-mode-colour "#3a94c5"
+{{ end }}

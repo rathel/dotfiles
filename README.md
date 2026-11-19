@@ -16,8 +16,23 @@ This repository manages the following parts of `$HOME`:
 - **Applications:** mpv, Zathura, Thunderbird, Vivaldi/Edge settings, QEMU,
   and Dropbox integration through rclone.
 - **Utilities:** custom commands and launchers under `~/.local/bin`, systemd
-  user units, desktop entries, Papirus icons with Catppuccin Mauve folders, and Catppuccin Mocha GTK colors.
-- **Pi:** a Catppuccin Mocha-themed Pi coding-agent configuration and extensions.
+  user units, desktop entries, and desktop theme assets.
+- **Pi:** coding-agent themes and extensions; settings and credentials remain
+  machine-local and are not managed.
+
+Everforest Light is enabled for the hostnames listed in `.chezmoidata.toml`.
+Theme settings in the converted terminal, btop, Herdr, Niri, Qt6, GTK,
+tmux, Fuzzel, Tofi, Dunst, LXQt, and Konsole configurations are omitted on
+other hosts so those applications can use their defaults. The palette-dependent
+Starship, Rofi, and eza configs are left entirely unmanaged there. The btop theme
+requires a btop installation providing `everforest-light-medium`. Noctalia uses
+an Everforest custom palette on allowlisted hosts, unless its GUI-managed state
+overrides it. The local GTK theme is an Adwaita-based approximation; GTK4 and
+libadwaita applications may not honor it. Zed's encrypted settings select
+Everforest on the allowlisted hosts and omit the theme selection elsewhere.
+Plasma applet layouts, monitor assignments, and `plasmarc` are machine-local
+and unmanaged.
+Other configuration areas still need review before this policy is complete.
 
 The detailed dependency inventory is in
 [`DEPENDENCIES.md`](DEPENDENCIES.md).
@@ -36,7 +51,9 @@ minute, and supports click-to-refresh. Noctalia's app-owned settings under
 `~/.local/state/noctalia/` override the managed preferences; runtime state,
 monitor-specific lockscreen positions, histories, and caches are not tracked.
 The older Quickshell configuration is retained for reference but is not
-started by Niri.
+started by Niri. Niri uses a locally installed `wallpaper-rotate.service` when
+available; otherwise it launches the managed `wallpaper.sh` helper. Set
+`WALLPAPER_PATH` in the session environment if its default image is unavailable.
 
 ## Fresh install
 
