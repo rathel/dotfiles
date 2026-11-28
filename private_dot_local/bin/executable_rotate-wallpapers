@@ -236,6 +236,10 @@ if [[ "$single_monitor" != 1 && -z "$output_1" && -z "$output_2" ]]; then
     mapfile -t outputs < <(discover_miracle_outputs || true)
   elif [[ "$desktop_lower" == *niri* || "$session_lower" == niri* ]]; then
     mapfile -t outputs < <(discover_niri_outputs || true)
+  elif [[ "$desktop_lower" == *labwc* || "$session_lower" == labwc* ]]; then
+    if command -v cosmic-randr >/dev/null 2>&1; then
+      mapfile -t outputs < <(cosmic-randr list 2>/dev/null | perl -pe 's/\e\[[0-9;]*m//g' | awk '$2 == "(enabled)" {print $1}')
+    fi
   else
     # Some terminals do not preserve desktop-session variables. A live
     # Miracle IPC socket is enough to identify and query Miracle-WM.

@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<labwc_config>
+  <theme>
+    <name>Everforest-Light</name>
+  </theme>
+  <snapping>
+    <topMaximize>no</topMaximize>
+    <range>
+      <inner>0</inner>
+      <outer>0</outer>
+    </range>
+  </snapping>
+  <desktops number="1" />
+  <keyboard>
+    <default />
+    <keybind key="W-space">
+      <action name="Execute" command="/home/rathel/.local/bin/labwc-app-launcher" />
+    </keybind>
+    <keybind key="W-g">
+      <action name="Execute" command="fish -c 'infisical-env steam -- /home/rathel/git/fuzzel-steam-launcher/tofi-steam.sh'" />
+    </keybind>
+    <keybind key="W-A-p">
+      <action name="Execute" command="/home/rathel/bin/pi-quick" />
+    </keybind>
+  </keyboard>
+  <windowRules>
+    <windowRule identifier="Beeper" matchOnce="true">
+      <action name="Iconify" />
+    </windowRule>
+    <windowRule identifier="ai.storyteller.artcraft-launcher" matchOnce="true">
+      <action name="Iconify" />
+    </windowRule>
+  </windowRules>
+</labwc_config>

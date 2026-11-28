@@ -1,0 +1,3 @@
+# Subtly mute unfocused window decorations while keeping the Everforest palette.
+window.inactive.title.bg.color: #e6e2cc
+window.inactive.border.color: #c4b99e
