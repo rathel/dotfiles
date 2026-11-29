@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=FireDragon
+Exec="/home/rathel/Applications/Utilities/firedragon/firedragon"
+TryExec=/home/rathel/Applications/Utilities/firedragon/firedragon
+Terminal=false
+Categories=Network;WebBrowser;
+StartupNotify=true

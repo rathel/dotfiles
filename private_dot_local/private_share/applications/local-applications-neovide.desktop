@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Neovide
+GenericName=Neovim GUI
+Comment=GPU-accelerated Neovim GUI
+Exec="/home/rathel/Applications/Productivity/neovide.AppImage" %F
+TryExec=/home/rathel/Applications/Productivity/neovide.AppImage
+Terminal=false
+Categories=Utility;TextEditor;
+StartupNotify=true

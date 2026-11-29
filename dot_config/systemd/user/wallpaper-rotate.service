@@ -1,0 +1,11 @@
+[Unit]
+Description=Rotate wallpapers on both monitors
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+# Use the graphical session's environment; the script also detects
+# Enlightenment through its session D-Bus service.
+ExecStart=%h/.local/bin/rotate-wallpapers
+KillMode=process
+TimeoutStartSec=120

@@ -23,4 +23,4 @@ pgrep -u "$(id -u)" -x wlsunset >/dev/null || wlsunset -l 39.74 -L -104.99 >/tmp
 # Launch desktop applications after the compositor starts.
 gio launch "$HOME/.local/share/applications/Beeper.desktop" &
 flatpak run com.valvesoftware.Steam -silent &
-gio launch "$HOME/.local/share/applications/ai.storyteller.artcraft-launcher.desktop" &
+gio launch "$HOME/.local/share/applications/ai.storyteller.artcraft-launcher.desktop" >"${XDG_CACHE_HOME:-$HOME/.cache}/artcraft-labwc-autostart.log" 2>&1 &

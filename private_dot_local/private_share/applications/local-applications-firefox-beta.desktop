@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Firefox Beta
+Exec="/home/rathel/Applications/Utilities/firefox-beta/firefox"
+TryExec=/home/rathel/Applications/Utilities/firefox-beta/firefox
+Terminal=false
+Categories=Network;WebBrowser;
+StartupNotify=true

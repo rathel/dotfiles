@@ -1,0 +1,8 @@
+[Unit]
+Description=Refresh the cached labwc application launcher list
+
+[Service]
+Type=oneshot
+Environment=XDG_CURRENT_DESKTOP=labwc
+ExecStart=%h/.local/bin/labwc-app-launcher --refresh
+TimeoutStartSec=120

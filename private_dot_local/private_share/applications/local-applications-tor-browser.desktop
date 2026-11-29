@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Tor Browser
+GenericName=Web Browser
+Comment=Tor Browser
+Exec="/home/rathel/Applications/Utilities/tor-browser/Browser/start-tor-browser" --detach
+Terminal=false
+Categories=Network;WebBrowser;Security;
+Icon=/home/rathel/Applications/Utilities/tor-browser/Browser/browser/chrome/icons/default/default128.png
+StartupNotify=true
+StartupWMClass=Tor Browser

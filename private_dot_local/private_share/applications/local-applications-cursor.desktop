@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Cursor
+Exec="/home/rathel/Applications/Productivity/Cursor-3.22.12-anylinux-x86_64.AppImage" %U
+TryExec=/home/rathel/Applications/Productivity/Cursor-3.22.12-anylinux-x86_64.AppImage
+Categories=Development;IDE;
+Terminal=false

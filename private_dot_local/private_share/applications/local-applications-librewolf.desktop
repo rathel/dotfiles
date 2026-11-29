@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=LibreWolf
+Exec="/home/rathel/Applications/Utilities/LibreWolf.AppImage" %u
+TryExec=/home/rathel/Applications/Utilities/LibreWolf.AppImage
+Icon=web-browser
+Terminal=false
+Categories=Network;WebBrowser;
+StartupNotify=true
+MimeType=text/html;text/xml;application/xhtml+xml;x-scheme-handler/http;x-scheme-handler/https;

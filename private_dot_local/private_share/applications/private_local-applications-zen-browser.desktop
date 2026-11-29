@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Zen Browser
+Exec=/home/rathel/Applications/Utilities/zen/zen %u
+TryExec=/home/rathel/Applications/Utilities/zen/zen
+Terminal=false
+Categories=Network;WebBrowser;
+StartupNotify=true
+MimeType=x-scheme-handler/unknown;x-scheme-handler/about;x-scheme-handler/http;x-scheme-handler/https;x-scheme-handler/chrome;text/html;application/xhtml+xml;

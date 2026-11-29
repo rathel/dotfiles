@@ -1,0 +1,10 @@
+[Unit]
+Description=Refresh the labwc application list daily
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+RandomizedDelaySec=10m
+
+[Install]
+WantedBy=timers.target

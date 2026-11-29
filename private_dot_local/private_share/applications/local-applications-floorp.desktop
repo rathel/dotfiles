@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Floorp
+Exec="/home/rathel/Applications/Utilities/floorp/floorp"
+TryExec=/home/rathel/Applications/Utilities/floorp/floorp
+Terminal=false
+Categories=Network;WebBrowser;
+StartupNotify=true

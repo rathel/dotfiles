@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Firefox Nightly
+Exec=/home/rathel/Applications/Utilities/firefox-nightly/firefox
+TryExec=/home/rathel/Applications/Utilities/firefox-nightly/firefox
+Terminal=false
+Categories=Network;WebBrowser;
+StartupNotify=true
+MimeType=x-scheme-handler/unknown;x-scheme-handler/about;text/html;application/xhtml+xml;x-scheme-handler/http;x-scheme-handler/https;

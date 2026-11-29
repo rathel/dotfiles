@@ -20,7 +20,7 @@
       <action name="Execute" command="fish -c 'infisical-env steam -- /home/rathel/git/fuzzel-steam-launcher/tofi-steam.sh'" />
     </keybind>
     <keybind key="W-A-p">
-      <action name="Execute" command="/home/rathel/bin/pi-quick" />
+      <action name="Execute" command="/home/rathel/.local/bin/pi-quick" />
     </keybind>
   </keyboard>
   <windowRules>

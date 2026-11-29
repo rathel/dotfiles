@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Enter a one-off task, run it with pi, and discard all output.
+set -euo pipefail
+
+prompt=$(fuzzel --dmenu --prompt-only='pi> ') || exit 0
+[[ -n "${prompt//[[:space:]]/}" ]] || exit 0
+
+pi --no-session -p -- "$prompt" >/dev/null 2>&1

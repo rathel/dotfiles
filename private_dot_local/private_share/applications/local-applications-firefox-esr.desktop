@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Firefox ESR
+Exec="/home/rathel/Applications/Utilities/firefox-esr/firefox"
+TryExec=/home/rathel/Applications/Utilities/firefox-esr/firefox
+Terminal=false
+Categories=Network;WebBrowser;
+StartupNotify=true

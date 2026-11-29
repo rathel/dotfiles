@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=Beeper
+Exec=/home/rathel/Applications/Communication/beeper.AppImage %u
+Type=Application
+Terminal=false
+Comment=The ultimate messaging app
+Categories=Network;Chat;
+MimeType=x-scheme-handler/beeper;
+StartupWMClass=Beeper
+StartupNotify=true
+X-Desktop-File-Install-Version=0.28
+Icon=/home/rathel/.local/share/icons/beeper.png

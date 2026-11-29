@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Firefox
+Exec="/home/rathel/Applications/Utilities/firefox/firefox"
+TryExec=/home/rathel/Applications/Utilities/firefox/firefox
+Terminal=false
+Categories=Network;WebBrowser;
+StartupNotify=true

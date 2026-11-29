@@ -1,0 +1,44 @@
+# Everforest Light (medium), matched to the Waybar palette.
+border.width: 2
+window.active.border.color: #8da101
+window.inactive.border.color: #d3c6aa
+window.active.indicator.toggled-keybind.color: #f85552
+
+window.*.title.bg: Solid
+window.active.title.bg.color: #efebd4
+window.inactive.title.bg.color: #fdf6e3
+window.active.label.text.color: #3c4841
+window.inactive.label.text.color: #829181
+window.label.text.justify: center
+window.titlebar.padding.width: 4
+window.titlebar.padding.height: 2
+window.button.hover.bg.color: #d3c6aa80
+window.button.hover.bg.corner-radius: 4
+window.active.button.unpressed.image.color: #5c6a72
+window.inactive.button.unpressed.image.color: #a6b0a0
+window.active.button.close.unpressed.image.color: #f85552
+
+menu.border.width: 1
+menu.border.color: #d3c6aa
+menu.items.bg.color: #fdf6e3
+menu.items.text.color: #5c6a72
+menu.items.active.bg.color: #a7c080
+menu.items.active.text.color: #3c4841
+menu.items.padding.x: 10
+menu.items.padding.y: 6
+menu.separator.color: #d3c6aa
+menu.title.bg.color: #efebd4
+menu.title.text.color: #3c4841
+
+osd.bg.color: #fdf6e3
+osd.border.color: #d3c6aa
+osd.label.text.color: #5c6a72
+osd.window-switcher.style-classic.item.active.border.color: #8da101
+osd.window-switcher.style-classic.item.active.bg.color: #efebd4
+osd.window-switcher.style-thumbnail.item.active.border.color: #8da101
+osd.window-switcher.style-thumbnail.item.active.bg.color: #efebd4
+osd.window-switcher.preview.border.color: #8da101
+snapping.overlay.region.bg.color: #a7c08080
+snapping.overlay.edge.bg.color: #a7c08080
+snapping.overlay.region.border.color: #8da101
+snapping.overlay.edge.border.color: #8da101

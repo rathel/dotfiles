@@ -37,6 +37,24 @@ Other configuration areas still need review before this policy is complete.
 The detailed dependency inventory is in
 [`DEPENDENCIES.md`](DEPENDENCIES.md).
 
+## labwc
+
+The labwc configuration, Waybar, idle/lock settings, launcher helpers, user
+services, and Everforest window-decoration theme are managed here. Install
+labwc, Waybar, Fuzzel, swayidle, swaylock, wlsunset, swaybg, cosmic-randr,
+Xwayland/xrandr, and the desired applications separately. After applying, run:
+
+```bash
+systemctl --user daemon-reload
+systemctl --user enable --now labwc-app-cache.timer wallpaper-rotate.timer
+~/.local/bin/labwc-app-launcher --refresh
+```
+
+Wallpaper images default to `~/Wallpapers` and are not stored in this repo.
+The Steam launcher under `~/git` must be installed separately. The labwc
+configuration and desktop entries contain machine-specific `/home/rathel`
+paths, monitor names, and application paths; adjust them on other hosts.
+
 ## Noctalia
 
 Niri starts native Noctalia v5 for the bar and notifications. Managed

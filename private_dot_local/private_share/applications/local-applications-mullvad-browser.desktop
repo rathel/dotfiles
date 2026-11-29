@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Mullvad Browser
+GenericName=Web Browser
+Comment=Mullvad Browser
+Exec="/home/rathel/Applications/Utilities/mullvad-browser/Browser/start-mullvad-browser" --detach
+Terminal=false
+Categories=Network;WebBrowser;Security;
+Icon=web-browser
+StartupNotify=true
+StartupWMClass=Mullvad Browser

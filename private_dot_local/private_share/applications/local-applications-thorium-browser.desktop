@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Thorium Browser
+Exec=/home/rathel/Applications/Utilities/Thorium_Browser_158.0.8127.41_AVX2.AppImage %U
+TryExec=/home/rathel/Applications/Utilities/Thorium_Browser_158.0.8127.41_AVX2.AppImage
+Terminal=false
+Categories=Network;WebBrowser;
+StartupNotify=true

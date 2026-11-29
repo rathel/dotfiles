@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Zen Browser (MCP)
+Comment=Separate Zen profile with automation enabled
+Exec=/home/rathel/Applications/Utilities/zen/zen --no-remote --profile /home/rathel/.local/share/zen-mcp-profile --marionette --remote-debugging-port 9222 %u
+TryExec=/home/rathel/Applications/Utilities/zen/zen
+Icon=/home/rathel/Applications/Utilities/zen/browser/chrome/icons/default/default128.png
+Terminal=false
+Categories=Network;WebBrowser;
+StartupNotify=true

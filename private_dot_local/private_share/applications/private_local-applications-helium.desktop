@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Helium Browser
+GenericName=Web Browser
+Comment=Browse the web with Helium
+Exec=/home/rathel/Applications/Utilities/helium-0.22.5.1-x86_64.AppImage %U
+TryExec=/home/rathel/Applications/Utilities/helium-0.22.5.1-x86_64.AppImage
+Icon=web-browser
+Terminal=false
+Categories=Network;WebBrowser;
+StartupNotify=true
+MimeType=x-scheme-handler/unknown;x-scheme-handler/about;text/html;application/xhtml+xml;x-scheme-handler/http;x-scheme-handler/https;

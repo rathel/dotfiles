@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Visual Studio Code
+Exec="/home/rathel/Applications/Productivity/VSCode-linux-x64/code"
+TryExec=/home/rathel/Applications/Productivity/VSCode-linux-x64/code
+Terminal=false
+Categories=Development;IDE;TextEditor;
+StartupNotify=true

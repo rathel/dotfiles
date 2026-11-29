@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=SeaMonkey
+Exec="/home/rathel/Applications/Utilities/seamonkey/seamonkey"
+TryExec=/home/rathel/Applications/Utilities/seamonkey/seamonkey
+Terminal=false
+Categories=Network;WebBrowser;
+StartupNotify=true

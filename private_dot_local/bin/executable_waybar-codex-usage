@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Keep the module visible when the usage checker cannot reach Codex.
+if usage="$("$HOME/.local/bin/codex-usage")" && read -r short weekly <<< "$usage" && [[ "$short" =~ ^[0-9]+$ && "$weekly" =~ ^[0-9]+$ ]]; then
+  printf 'Codex 5h %s%% · 7d %s%%\n' "$short" "$weekly"
+else
+  printf 'Codex unavailable\n'
+fi

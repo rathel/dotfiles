@@ -1,0 +1,5 @@
+# Lock after five minutes of inactivity.
+timeout 300 'swaylock -f'
+
+# Lock before system suspend or hibernate.
+before-sleep 'swaylock -f'
