@@ -12,15 +12,17 @@ systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESS
 systemctl --user start wallpaper-rotate.service &
 
 # Start the panel with labwc, unless it is already running.
-pgrep -x waybar >/dev/null || waybar >/tmp/waybar-labwc.log 2>&1 &
+pgrep -x ironbar >/dev/null || "$HOME/.local/bin/ironbar" >/tmp/ironbar-labwc.log 2>&1 &
 
 # Lock on idle or suspend, except while Shadow PC is running.
-pgrep -u "$(id -u)" -f '^/bin/sh /home/rathel/.local/bin/swayidle-shadow-monitor$' >/dev/null || "$HOME/.local/bin/swayidle-shadow-monitor" >/tmp/swayidle-labwc.log 2>&1 &
+# Automatic swayidle locking disabled.
+# pgrep -u "$(id -u)" -f '^/bin/sh /home/rathel/.local/bin/swayidle-shadow-monitor$' >/dev/null || "$HOME/.local/bin/swayidle-shadow-monitor" >/tmp/swayidle-labwc.log 2>&1 &
 
 # Warm displays around sunset using Denver's approximate coordinates.
 pgrep -u "$(id -u)" -x wlsunset >/dev/null || wlsunset -l 39.74 -L -104.99 >/tmp/wlsunset-labwc.log 2>&1 &
 
 # Launch desktop applications after the compositor starts.
+pgrep -u "$(id -u)" -x mumble >/dev/null || gio launch "$HOME/.config/autostart/mumble.desktop" &
 gio launch "$HOME/.local/share/applications/Beeper.desktop" &
 flatpak run com.valvesoftware.Steam -silent &
 gio launch "$HOME/.local/share/applications/ai.storyteller.artcraft-launcher.desktop" >"${XDG_CACHE_HOME:-$HOME/.cache}/artcraft-labwc-autostart.log" 2>&1 &

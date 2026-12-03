@@ -1,0 +1,32 @@
+/* Everforest Light (medium), adapted from Waybar. */
+* {
+  font-family: "Monaspace Neon NF";
+  font-size: 19px;
+}
+.bar {
+  background: #fdf6e3;
+  color: #5c6a72;
+  border-bottom: 2px solid #d3c6aa;
+}
+#taskbar { margin: 3px 4px; }
+#taskbar button {
+  padding: 0 7px;
+  border: 0;
+  border-radius: 4px;
+  box-shadow: none;
+  background: transparent;
+}
+#taskbar button:hover { background: #efebd4; }
+#taskbar button.focused, #taskbar button.active { background: #d3c6aa; }
+#clock, #weather, #codex, #mpris, #volume, #network, #cpu, #memory, #tray {
+  padding: 0 10px;
+  margin: 3px 0;
+  border-radius: 4px;
+}
+#clock { background: #efebd4; color: #3a94c5; font-weight: bold; }
+#weather, #network { color: #3a94c5; }
+#codex, #mpris, #volume { color: #8da101; }
+#cpu { color: #dfa000; }
+#memory { color: #df69ba; }
+#tray { background: #efebd4; margin-right: 5px; }
+tooltip { background: #fdf6e3; color: #5c6a72; border: 1px solid #d3c6aa; }

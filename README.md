@@ -39,10 +39,13 @@ The detailed dependency inventory is in
 
 ## labwc
 
-The labwc configuration, Waybar, idle/lock settings, launcher helpers, user
-services, and Everforest window-decoration theme are managed here. Install
-labwc, Waybar, Fuzzel, swayidle, swaylock, wlsunset, swaybg, cosmic-randr,
-Xwayland/xrandr, and the desired applications separately. After applying, run:
+The labwc configuration, Ironbar and Waybar configurations, idle/lock settings,
+launcher helpers, user services, and Everforest window-decoration theme are
+managed here. labwc starts Ironbar from `~/.local/bin/ironbar`. Install labwc,
+Ironbar, Fuzzel, swayidle, swaylock, wlsunset, swaybg, cosmic-randr,
+Xwayland/xrandr, and the desired applications separately. Ironbar also uses
+NetworkManager, iproute2, wget, WirePlumber's wpctl, and the managed
+`~/.local/bin/waybar-codex-usage` helper. After applying, run:
 
 ```bash
 systemctl --user daemon-reload

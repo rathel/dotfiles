@@ -148,3 +148,11 @@ alias aardwolf='telnet aardmud.org 4000'
 # >>> grok installer >>>
 fish_add_path $HOME/.grok/bin
 # <<< grok installer <<<
+
+# Start Herdr in interactive terminals, but never nest it inside a Herdr pane.
+# Returning from Herdr leaves a normal Fish shell available.
+if status is-interactive; and isatty stdin; and isatty stdout
+    if not set -q HERDR_PANE_ID; and not set -q HERDR_SESSION; and type -q herdr
+        herdr
+    end
+end

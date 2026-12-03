@@ -1,0 +1,21 @@
+{
+  "position": "top",
+  "layer": "top",
+  "height": 32,
+  "start": [
+    { "type": "launcher", "name": "taskbar", "icon_size": 22, "minimize_focused": false },
+    { "type": "music", "name": "mpris", "player_type": "mpris", "format": "{artist} — {title}", "icons": { "play": "▶", "pause": "⏸" }, "truncate": { "mode": "end", "max_length": 40 } }
+  ],
+  "center": [
+    { "type": "script", "name": "weather", "cmd": "wget -qO- --timeout=10 --tries=1 'https://wttr.in/?format=%c+%t' || echo 'Weather unavailable'", "interval": 900000 },
+    { "type": "clock", "name": "clock", "format": "%a %b %d  %H:%M", "tooltip": "{{60000:date '+%A, %B %d, %Y'}}" }
+  ],
+  "end": [
+    { "type": "script", "name": "codex", "cmd": "$HOME/.local/bin/waybar-codex-usage", "interval": 300000 },
+    { "type": "volume", "name": "volume", "show_sources": false, "format": "Vol {percentage}%", "mute_format": "Muted", "disable_popup": true, "on_click_left": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle", "on_scroll_up": "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+", "on_scroll_down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-" },
+    { "type": "script", "name": "network", "cmd": "$HOME/.config/ironbar/network.sh", "interval": 5000 },
+    { "type": "sys_info", "name": "cpu", "format": ["CPU {cpu_percent}%"], "interval": 5 },
+    { "type": "sys_info", "name": "memory", "format": ["RAM {memory_percent}%"], "interval": 5 },
+    { "type": "tray", "name": "tray", "icon_size": 16 }
+  ]
+}

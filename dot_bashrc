@@ -28,12 +28,11 @@ if [[ $- == *i* && -z "${WAYLAND_DISPLAY:-}" && -n "${XDG_RUNTIME_DIR:-}" ]]; th
 fi
 unset _wayland_socket
 
-# Use the running Emacs daemon for commands that need the default editor.
-# The empty alternate editor starts a daemon if the user service is not up.
-export EDITOR="emacsclient --tty --alternate-editor="
-export VISUAL="emacsclient --tty --alternate-editor="
-export GIT_EDITOR="emacsclient --tty --alternate-editor="
-export SUDO_EDITOR="emacsclient --tty --alternate-editor="
+# Wait for Zed to close files before returning to the calling command.
+export EDITOR="$HOME/Applications/Productivity/zed.app/bin/zed --wait"
+export VISUAL="$EDITOR"
+export GIT_EDITOR="$EDITOR"
+export SUDO_EDITOR="$EDITOR"
 
 # Uncomment the following line if you don't like systemctl's auto-paging feature:
 # export SYSTEMD_PAGER=

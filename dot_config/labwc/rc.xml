@@ -16,6 +16,9 @@
     <keybind key="W-space">
       <action name="Execute" command="/home/rathel/.local/bin/labwc-app-launcher" />
     </keybind>
+    <keybind key="W-Tab">
+      <action name="Execute" command="/home/rathel/.local/bin/labwc-window-switcher" />
+    </keybind>
     <keybind key="W-g">
       <action name="Execute" command="fish -c 'infisical-env steam -- /home/rathel/git/fuzzel-steam-launcher/tofi-steam.sh'" />
     </keybind>
